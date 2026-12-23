@@ -1,0 +1,31 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Live Server",
+            "request": "launch",
+            "type": "chrome",
+            "url": "http://localhost:5500",
+            "webRoot": "${workspaceFolder}",
+            "port": 9222,
+            "preLaunchTask": "Go Live",
+            "postDebugTask": "Stop",
+            "runtimeArgs": [
+                "--remote-debugging-port=9222",
+                "--auto-open-devtools-for-tabs"
+            ],
+            "trace": false,
+        },
+        {
+            "name": "Attach to Localhost Wildcard",
+            "type": "chrome",
+            "request": "attach",
+            "port": 9222,
+            "urlFilter": "http://127.0.0.1:5500/test/*",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="740" viewBox="0 0 512 740"
+     font-family="Arial, Helvetica, sans-serif">
+
+  <!-- ===== legend ===== -->
+  <g font-size="13" fill="#000">
+    <circle cx="28" cy="30" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="40" y="35">corner ≥ T</text>
+    <circle cx="140" cy="30" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="152" y="35">corner &lt; T</text>
+    <polygon points="249,30 255,24 261,30 255,36" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="267" y="35">edge crossing</text>
+    <line x1="365" y1="30" x2="391" y2="30" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="399" y="35">tile contour</text>
+  </g>
+
+  <!-- ===== 16 corner cases, row-major 0..15 ===== -->
+
+  <!-- case 0 -->
+  <g transform="translate(20,60)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">0</text>
+  </g>
+
+  <!-- case 1 -->
+  <g transform="translate(144,60)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">1</text>
+  </g>
+
+  <!-- case 2 -->
+  <g transform="translate(268,60)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="100" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">2</text>
+  </g>
+
+  <!-- case 3 -->
+  <g transform="translate(392,60)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">3</text>
+  </g>
+
+  <!-- case 4 -->
+  <g transform="translate(20,184)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="100" y1="50" x2="50" y2="0" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">4</text>
+  </g>
+
+  <!-- case 5 (ambiguous: crossings only) -->
+  <g transform="translate(144,184)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">5</text>
+  </g>
+
+  <!-- case 6 -->
+  <g transform="translate(268,184)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">6</text>
+  </g>
+
+  <!-- case 7 -->
+  <g transform="translate(392,184)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="0" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">7</text>
+  </g>
+
+  <!-- case 8 -->
+  <g transform="translate(20,308)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="0" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">8</text>
+  </g>
+
+  <!-- case 9 -->
+  <g transform="translate(144,308)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">9</text>
+  </g>
+
+  <!-- case 10 (ambiguous: crossings only) -->
+  <g transform="translate(268,308)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">10</text>
+  </g>
+
+  <!-- case 11 -->
+  <g transform="translate(392,308)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">11</text>
+  </g>
+
+  <!-- case 12 -->
+  <g transform="translate(20,432)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">12</text>
+  </g>
+
+  <!-- case 13 -->
+  <g transform="translate(144,432)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="100" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">13</text>
+  </g>
+
+  <!-- case 14 -->
+  <g transform="translate(268,432)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">14</text>
+  </g>
+
+  <!-- case 15 -->
+  <g transform="translate(392,432)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="61" font-size="30" text-anchor="middle" fill="#000" stroke="#ffc000" stroke-width="6" paint-order="stroke">15</text>
+  </g>
+
+  <!-- ===== ambiguous cases: center value decides the pairing ===== -->
+  <text x="20" y="562" font-size="14" fill="#000">Cases 5 and 10: the center value decides the pairing.</text>
+
+  <!-- case 5, center >= T: top-left and bottom-right -->
+  <g transform="translate(20,590)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="0" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="50" y1="100" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="4.5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="120" font-size="13" text-anchor="middle" fill="#000">case 5</text>
+    <text x="50" y="136" font-size="13" text-anchor="middle" fill="#000">center ≥ T</text>
+  </g>
+
+  <!-- case 5, center < T: left-bottom and top-right -->
+  <g transform="translate(144,590)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="50" y1="0" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="4.5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="120" font-size="13" text-anchor="middle" fill="#000">case 5</text>
+    <text x="50" y="136" font-size="13" text-anchor="middle" fill="#000">center &lt; T</text>
+  </g>
+
+  <!-- case 10, center >= T: left-bottom and top-right -->
+  <g transform="translate(268,590)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="0" y1="50" x2="50" y2="100" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="50" y1="0" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="4.5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="120" font-size="13" text-anchor="middle" fill="#000">case 10</text>
+    <text x="50" y="136" font-size="13" text-anchor="middle" fill="#000">center ≥ T</text>
+  </g>
+
+  <!-- case 10, center < T: top-left and bottom-right -->
+  <g transform="translate(392,590)">
+    <rect width="100" height="100" fill="#ffc000" stroke="#000" stroke-width="1.5"/>
+    <line x1="50" y1="0" x2="0" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="50" y1="100" x2="100" y2="50" stroke="#f06020" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="44,0 50,-6 56,0 50,6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="100,44 106,50 100,56 94,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="44,100 50,94 56,100 50,106" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <polygon points="0,44 6,50 0,56 -6,50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="4.5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="100" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <circle cx="100" cy="0"   r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="0"   cy="0"   r="5" fill="#00c000" stroke="#000" stroke-width="1.5"/>
+    <text x="50" y="120" font-size="13" text-anchor="middle" fill="#000">case 10</text>
+    <text x="50" y="136" font-size="13" text-anchor="middle" fill="#000">center &lt; T</text>
+  </g>
+
+</svg>

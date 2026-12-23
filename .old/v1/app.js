@@ -1,0 +1,127 @@
+(async function () {
+    'use strict';
+
+    // const IMG_SRC = 'image.png';
+    const IMG_SRC = 'desert.jpg';
+
+    // ---- helpers ----------------------------------------------------------
+
+    function loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Failed to load ' + src));
+            img.src = src;
+        });
+    }
+
+    // RGB 8-bit -> 8-bit luminance (Rec. 601)
+    function rgbToGreyscale(imageData) {
+        const { width, height, data } = imageData;
+        const grey = new Uint8Array(width * height);
+        for (let i = 0, n = width * height; i < n; i++) {
+            const r = data[i * 4];
+            const g = data[i * 4 + 1];
+            const b = data[i * 4 + 2];
+            grey[i] = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+        }
+        return grey;
+    }
+
+    function renderCanvas(canvas, grey, W, H) {
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const id = ctx.createImageData(W, H);
+        const out = id.data;
+        for (let i = 0, n = W * H; i < n; i++) {
+            const v = grey[i];
+            out[i * 4] = v;
+            out[i * 4 + 1] = v;
+            out[i * 4 + 2] = v;
+            out[i * 4 + 3] = 255;
+        }
+        ctx.putImageData(id, 0, 0);
+    }
+
+    function renderSVG(svg, contours, W, H) {
+        const NS = 'http://www.w3.org/2000/svg';
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', H);
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+        for (const poly of contours) {
+            if (poly.length < 2) continue;
+            const el = document.createElementNS(NS, 'polyline');
+            let pts = '';
+            for (let i = 0; i < poly.length; i++) {
+                pts += (i ? ' ' : '') + poly[i][0].toFixed(2) + ',' + poly[i][1].toFixed(2);
+            }
+            el.setAttribute('points', pts);
+            el.setAttribute('fill', 'none');
+            el.setAttribute('stroke', '#1a1a1a');
+            el.setAttribute('stroke-width', '1');
+            el.setAttribute('vector-effect', 'non-scaling-stroke');
+            svg.appendChild(el);
+        }
+    }
+
+    // ---- main -------------------------------------------------------------
+
+    async function main() {
+        const canvas = document.getElementById('image-canvas');
+        const svg = document.getElementById('svg-canvas');
+        const status = document.getElementById('status');
+        const thresholdInput = document.getElementById('threshold');
+        const thresholdValue = document.getElementById('threshold-value');
+
+        let img;
+        try {
+            img = await loadImage(IMG_SRC);
+        } catch (err) {
+            status.textContent = `Could not load ${IMG_SRC} — put an image file next to index.html.`;
+            console.error(err);
+            return;
+        }
+
+        const W = img.width;
+        const H = img.height;
+
+        // Draw the image to an offscreen canvas to read its pixels.
+        const tmp = document.createElement('canvas');
+        tmp.width = W;
+        tmp.height = H;
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(img, 0, 0);
+        const imageData = tctx.getImageData(0, 0, W, H);
+
+        // 1) Convert RGB → 8-bit luminance greyscale.
+        const grey = rgbToGreyscale(imageData);
+
+        // 2) Show the greyscale image on the left canvas.
+        renderCanvas(canvas, grey, W, H);
+
+        // 3) Run the contour scan and render polylines into the SVG.
+        function runScan(T) {
+            const t0 = performance.now();
+            const contours = scanline(grey, W, H, T);
+            const dt = performance.now() - t0;
+            renderSVG(svg, contours, W, H);
+            status.textContent =
+                `Image ${W}×${H} · T=${T} · polylines=${contours.length} · scan=${dt.toFixed(1)} ms`;
+        }
+
+        thresholdInput.addEventListener('input', () => {
+            const T = parseInt(thresholdInput.value, 10);
+            thresholdValue.textContent = T;
+            runScan(T);
+        });
+
+        runScan(parseInt(thresholdInput.value, 10));
+    }
+
+    main();
+})();

@@ -1,0 +1,9 @@
+{
+    "map": [
+        [0, 1, 2, 3],
+        [4, { "case": 5, "centerAbove": true }, 6, 7],
+        [8, 9, { "case": 10, "centerAbove": false }, 11],
+        [12, 13, 14, 15]
+    ],
+    "options": { "legend": true }
+}
